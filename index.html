@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>POL Network - העתיד הפיננסי כבר כאן</title>
+    <!-- גופנים יוקרתיים מותאמים -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Heebo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-matrix: #040712;
+            --panel-surface: rgba(11, 19, 38, 0.6);
+            --gold-glow: #ffb703;
+            --gold-laser: rgba(255, 183, 3, 0.3);
+            --cyan-neon: #00f2fe;
+            --cyan-glow: rgba(0, 242, 254, 0.3);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border-neon: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Heebo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        body, html {
+            background-color: var(--bg-matrix);
+            background-image: 
+                radial-gradient(circle at 50% 30%, rgba(0, 242, 254, 0.15) 0%, transparent 60%),
+                radial-gradient(circle at 100% 100%, rgba(255, 183, 3, 0.05) 0%, transparent 40%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            width: 100%;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            padding: 24px 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* מטבע POL תלת-ממדי מסתובב באנימציה */
+        .coin-wrapper {
+            position: relative;
+            width: 130px;
+            height: 130px;
+            margin-bottom: 25px;
+            perspective: 1000px;
+        }
+
+        .pol-coin {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle, #1e293b 40%, #0f172a 100%);
+            border: 4px solid var(--gold-glow);
+            box-shadow: 
+                0 0 25px var(--gold-laser),
+                inset 0 0 15px rgba(255,183,3,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Cinzel', serif;
+            font-size: 42px;
+            font-weight: 900;
+            color: var(--gold-glow);
+            text-shadow: 0 0 10px rgba(255, 183, 3, 0.8);
+            animation: rotateCoin 4s linear infinite;
+        }
+
+        @keyframes rotateCoin {
+            0% { transform: rotateY(0deg); }
+            100% { transform: rotateY(360deg); }
+        }
+
+        .coin-pulse {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-radius: 50%;
+            border: 2px solid var(--cyan-neon);
+            animation: pulseGlow 2s cubic-gradient(0.4, 0, 0.6, 1) infinite;
+            z-index: -1;
+        }
+
+        @keyframes pulseGlow {
+            0% { transform: scale(0.95); opacity: 0.8; box-shadow: 0 0 10px var(--cyan-glow); }
+            50% { transform: scale(1.15); opacity: 0.4; box-shadow: 0 0 25px var(--cyan-glow); }
+            100% { transform: scale(1.3); opacity: 0; }
+        }
+
+        /* מיתוג וכותרות */
+        .brand-title {
+            font-family: 'Cinzel', serif;
+            font-size: 40px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            color: #fff;
+            background: linear-gradient(135deg, #fff 30%, var(--cyan-neon));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-tagline {
+            font-size: 14px;
+            color: var(--gold-glow);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-top: 2px;
+            font-weight: 700;
+        }
+
+        /* תוכן שיווקי ומכירתי */
+        .marketing-card {
+            background: var(--panel-surface);
+            border: 1px solid var(--border-neon);
+            backdrop-filter: blur(15px);
+            border-radius: 24px;
+            padding: 24px 20px;
+            margin-top: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+            width: 100%;
+        }
+
+        .marketing-card h1 {
+            font-size: 22px;
+            font-weight: 900;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+
+        .marketing-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .features-list {
+            text-align: right;
+            margin-bottom: 5px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            font-size: 13px;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .feature-item .icon {
+            color: var(--cyan-neon);
+            margin-left: 10px;
+            font-size: 16px;
+            text-shadow: 0 0 8px var(--cyan-glow);
+        }
+
+        /* כפתורי קריאה לפעולה (CTA) */
+        .cta-group {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .btn-portal {
+            width: 100%;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 900;
+            border-radius: 14px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        /* כפתור משתמש - בולט ומהבהב מקצועי */
+        .btn-user {
+            background: linear-gradient(90deg, #00f2fe, #4facfe);
+            color: #000;
+            box-shadow: 0 4px 20px var(--cyan-glow);
+            position: relative;
+            overflow: hidden;
+            animation: pulseButton 2s infinite;
+        }
+
+        @keyframes pulseButton {
+            0% { box-shadow: 0 0 15px var(--cyan-glow); }
+            50% { box-shadow: 0 0 25px rgba(0, 242, 254, 0.6); }
+            100% { box-shadow: 0 0 15px var(--cyan-glow); }
+        }
+
+        /* כפתור מנהל - סולידי וטכנולוגי */
+        .btn-admin {
+            background: rgba(15, 23, 42, 0.8);
+            color: var(--gold-glow);
+            border: 1px solid var(--gold-laser);
+            box-shadow: inset 0 0 10px rgba(255,183,3,0.05);
+        }
+
+        .btn-portal:active {
+            transform: scale(0.97);
+        }
+
+        /* מסך אנימציית מעבר מלא (3 שניות) */
+        .transition-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: #040712;
+            z-index: 999;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .transition-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .matrix-loader {
+            width: 60px;
+            height: 60px;
+            border: 3px solid transparent;
+            border-top-color: var(--cyan-neon);
+            border-bottom-color: var(--gold-glow);
+            border-radius: 50%;
+            animation: spinLoader 1s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spinLoader {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .status-text {
+            font-family: 'Cinzel', serif;
+            color: #fff;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .progress-bar-container {
+            width: 180px;
+            height: 4px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.02);
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--cyan-neon), var(--gold-glow));
+            border-radius: 10px;
+            transition: width 3s linear; /* סינכרון מושלם ל-3 שניות */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- לוגו ומטבע POL ממותג -->
+        <div class="coin-wrapper">
+            <div class="pol-coin">P</div>
+            <div class="coin-pulse"></div>
+        </div>
+
+        <div class="brand-title">POL NETWORK</div>
+        <div class="brand-tagline">Next-Gen Financial Ecosystem</div>
+
+        <!-- כרטיס שיווקי ממוקד -->
+        <div class="marketing-card">
+            <h1>הכסף שלכם. בזמן אמת.</h1>
+            <p>רשת POL מגדירה מחדש עצמאות פיננסית באמצעות פרוטוקול נזילות מבוזר, מנוע עמלות אקטיבי ומעקב שקוף דקה אחר דקה. אל תישענו על בנקים ישנים – הצטרפו לסימולציה הפיננסית המתקדמת בעולם.</p>
+            
+            <div class="features-list">
+                <div class="feature-item">
+                    <span class="icon">⚡</span>
+                    <div><strong>סנכרון דקתי דינמי:</strong> חישוב עמלות וצבירת מאזן בזמן אמת.</div>
+                </div>
+                <div class="feature-item">
+                    <span class="icon">🔒</span>
+                    <div><strong>שליטה אבסולוטית:</strong> ניהול מובנה, הקפאות הגנה ומסגרות בהתאמה אישית.</div>
+                </div>
+                <div class="feature-item">
+                    <span class="icon">💎</span>
+                    <div><strong>נזילות מוחלטת:</strong> פתיחת חשבון מיידית ללא צורך באישור בירוקרטי.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- כפתורי הניווט הראשיים (CTA) -->
+        <div class="cta-group">
+            <button class="btn-portal btn-user" onclick="triggerGateway('user.html')">
+                <span>🚀 פתח חשבון / התחבר לרשת</span>
+            </button>
+            
+            <button class="btn-portal btn-admin" onclick="triggerGateway('bank.html')">
+                <span>🔐 Console מנהל מערכת (Admin)</span>
+            </button>
+        </div>
+
+    </div>
+
+    <!-- מסך מעבר אנימטיבי מתוחכם (3 שניות) -->
+    <div class="transition-overlay" id="gateway-overlay">
+        <div class="matrix-loader"></div>
+        <div class="status-text" id="loader-status">CONNECTING TO POL_NET...</div>
+        <div class="progress-bar-container">
+            <div class="progress-fill" id="loader-progress"></div>
+        </div>
+    </div>
+
+    <script>
+        function triggerGateway(targetUrl) {
+            const overlay = document.getElementById('gateway-overlay');
+            const progress = document.getElementById('loader-progress');
+            const statusText = document.getElementById('loader-status');
+
+            // עדכון כיתוב בהתאם ליעד
+            if(targetUrl === 'bank.html') {
+                statusText.innerText = "AUTHENTICATING ADMIN SECURITY...";
+            } else {
+                statusText.innerText = "SYNCHRONIZING USER PORTAL...";
+            }
+
+            // הפעלת האוברליי
+            overlay.classList.add('active');
+
+            // הפעלת ה-Progress Bar (אנימציית CSS של 3 שניות)
+            setTimeout(() => {
+                progress.style.width = "100%";
+            }, 50);
+
+            // ניתוב מוגדר על השעון לאחר 3000 מילישניות בדיוק
+            setTimeout(() => {
+                window.location.href = targetUrl;
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
